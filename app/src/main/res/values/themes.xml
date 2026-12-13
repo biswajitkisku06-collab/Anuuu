@@ -1,0 +1,3 @@
+<resources>
+    <style name="Theme.ANU" parent="android:Theme.Material.NoActionBar" />
+</resources>
