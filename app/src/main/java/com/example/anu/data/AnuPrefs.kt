@@ -76,4 +76,8 @@ class AnuPrefs(context: Context) {
     var introPlayed: Boolean
         get() = prefs.getBoolean("intro_played", false)
         set(value) = prefs.edit().putBoolean("intro_played", value).apply()
+
+    var accentIndex: Int
+        get() = prefs.getInt("accent_index", 0)
+        set(value) = prefs.edit().putInt("accent_index", value).apply()
 }
