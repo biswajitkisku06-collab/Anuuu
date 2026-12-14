@@ -46,7 +46,7 @@ private val Violet = Color(0xFF7C4DFF)
 private val Magenta = Color(0xFFFF2A85)
 private val Ink = Color(0xFFEAF2FF)
 private val Muted = Color(0xFF8A97B5)
-private const val GEMINI_MODEL = "gemini-2.5-flash"
+private const val GEMINI_MODEL = "gemini-3.5-flash-lite"
 private const val DEFAULT_VOICE = "EXAVITQu4vr4xnSDxMaL"
 private const val PERSONA = "You are ANU, a warm, concise female AI assistant. Reply in the user language (Bengali, Hindi or English). Plain text only."
 private val http = OkHttpClient.Builder().connectTimeout(20, TimeUnit.SECONDS).readTimeout(60, TimeUnit.SECONDS).build()
@@ -94,7 +94,7 @@ class AnuVoice(private val context: Context, private val prefs: AnuPrefs) {
     }
     private fun fetch(text: String, key: String): File {
         val voice = prefs.elevenVoiceId.trim().ifEmpty { DEFAULT_VOICE }
-        val model = if (text.any { it in '\u0980'..'\u09FF' }) "eleven_v3" else "eleven_multilingual_v2"
+        val model = if (text.any { it in '\u0980'..'\u09FF' }) "eleven_multilingual_v2" else "eleven_multilingual_v2"
         val body = JSONObject().put("text", text).put("model_id", model).toString()
         val req = Request.Builder().url("https://api.elevenlabs.io/v1/text-to-speech/$voice")
             .header("xi-api-key", key).header("Accept", "audio/mpeg").post(body.toRequestBody(jsonType)).build()
